@@ -9,6 +9,7 @@ import {
   Sun, Timer, TrendingUp, Upload, UserRound, Volume2, Wallet,
 } from 'lucide-react';
 import { OfflineDownloadButton } from './enhancements.jsx';
+import ListeningDetails from './listening-details.jsx';
 import ogCoverUrl from '../1794694060126.jpg';
 import { supabase, supabaseConfigured } from './lib/supabase.js';
 import {
@@ -919,6 +920,22 @@ export default function App() {
           <button className="mini-play" onClick={() => playing && playTrack(playing)} aria-label={isPlaying ? 'Pause playback' : 'Start playback'}>{isPlaying ? <Pause size={18} /> : <Play size={18} fill="currentColor" />}</button>
         </div>
       </footer>
+      <ListeningDetails
+        track={playing}
+        isPlaying={isPlaying}
+        isLiked={Boolean(playing && likedTracks[playing.id])}
+        currentTime={playbackTime}
+        duration={duration}
+        canPlayPrevious={Boolean(playHistory.length || playbackTime > 0)}
+        canPlayNext={Boolean(playQueue.length || repeat)}
+        onTogglePlayback={() => playing && playTrack(playing)}
+        onSeek={seek}
+        onPrevious={playPrevious}
+        onNext={playNext}
+        onLike={() => playing && toggleLike(playing.id)}
+        onShare={() => playing && shareTrack(playing)}
+        onOpenArtistStudio={() => setTab('studio')}
+      />
       {notice && <div className="toast" role="status">{notice}</div>}
     </div>
   );
