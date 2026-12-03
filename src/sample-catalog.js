@@ -20,9 +20,7 @@ const artists = [
     { title: 'Dark Mode', artist: 'B.B.G', genre: 'Genre to confirm', audio: darkMode },
   ] },
 ];
-const otherSamples = [
-  { title: 'Faded', artist: 'Dogg Hustle', genre: 'Genre to confirm', audio: doggHustleFaded },
-];
+const otherSamples = [{ title: 'Faded', artist: 'Dogg Hustle', genre: 'Genre to confirm', audio: doggHustleFaded }];
 const allSamples = artists.flatMap((artist) => artist.tracks).concat(otherSamples);
 const escapeHtml = (value) => String(value).replace(/[&<>"']/g, (character) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[character]));
 
@@ -50,7 +48,7 @@ function buildSection(isGenre) {
           <div class="sample-audio-controls"><button type="button" data-audio-toggle aria-label="Play ${escapeHtml(sample.title)}">▶</button><input type="range" min="0" max="1000" value="0" step="1" data-audio-seek aria-label="Seek ${escapeHtml(sample.title)}"><time data-audio-time>0:00</time></div>
         </div>
       </article>`).join('')}</div>
-    <small class="muted sample-audio-caveat">Filename-based credits are unverified. Faded is shown as a separate Dogg Hustle sample; the other tracks are grouped by the project owner’s artist assignments.</small>`;
+    <small class="muted sample-audio-caveat">Filename-based credits are unverified. Faded is shown separately as a Dogg Hustle sample.</small>`;
   section.querySelectorAll('[data-sample-card]').forEach((card) => {
     const audio = card.querySelector('[data-sample-audio]');
     const toggle = card.querySelector('[data-audio-toggle]');
@@ -62,8 +60,9 @@ function buildSection(isGenre) {
         section.querySelectorAll('[data-sample-audio]').forEach((otherAudio) => {
           if (otherAudio !== audio) {
             otherAudio.pause();
-            otherAudio.closest('[data-sample-card]')?.querySelector('[data-audio-toggle]')?.setAttribute('aria-label', 'Play sample');
-            otherAudio.closest('[data-sample-card]')?.querySelector('[data-audio-toggle]')?.replaceChildren(document.createTextNode('▶'));
+            const otherCard = otherAudio.closest('[data-sample-card]');
+            const otherToggle = otherCard?.querySelector('[data-audio-toggle]');
+            if (otherToggle) { otherToggle.textContent = '▶'; otherToggle.setAttribute('aria-label', 'Play sample'); }
           }
         });
         audio.play().catch(() => { time.textContent = 'Audio unavailable'; });

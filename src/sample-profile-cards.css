@@ -1,4 +1,4 @@
-/* Consistent sample catalog and custom audio controls across desktop and mobile. */
+/* Shared cover art, featured artist cards, and compact responsive sample players. */
 .sample-featured-artists { margin: 30px 0; }
 .sample-featured-artists .section-heading { align-items: end; }
 .sample-demo-badge,.sample-audio-kicker { color: #8be4b8; font-size: 10px; font-weight: 800; letter-spacing: .12em; }
@@ -34,6 +34,7 @@
 .sample-profile-details dd { flex-wrap: wrap; }
 
 @media (max-width: 700px) {
+  .sample-featured-artists { margin: 20px 0; }
   .sample-artist-feature-grid { grid-template-columns: minmax(0,1fr); gap: 12px; }
   .sample-artist-feature-card { display: grid; grid-template-columns: 104px minmax(0,1fr); align-items: stretch; }
   .sample-artist-feature-card > img { width: 104px; height: 100%; min-height: 140px; aspect-ratio: auto; }

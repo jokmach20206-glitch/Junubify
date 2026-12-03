@@ -17,22 +17,22 @@ const profiles = [
     bio: 'Temporary demo profile for Chief Butee. Replace this introduction, location, genres, and professional details with information approved by the artist.',
     songs: [
       { title: 'O.G.', type: 'Single', genre: 'Afrobeat', audio: ogTrack, credit: 'Existing sample release; confirm metadata and rights before publication.' },
-      { title: 'Confess', type: 'Release details to confirm', genre: 'Genre to confirm', audio: confessTrack, credit: 'Title inferred from supplied filename. Producer credit in filename: Val Sparks; confirm release credits and rights.' },
+      { title: 'Confess', type: 'New release', genre: 'Genre to confirm', audio: confessTrack, credit: 'Producer credit shown in the supplied filename: Val Sparks. Confirm full release credits and rights.' },
     ],
   },
   {
     id: 'yung-bwoy', name: 'Yung Bwoy', initials: 'YB', genres: 'Hip-Hop · Afrobeat',
     bio: 'Temporary demo profile for Yung Bwoy. Replace this introduction, location, genres, and professional details with information approved by the artist.',
     songs: [
-      { title: 'They Don’t Want', type: 'Single', genre: 'Hip-Hop / Afrobeat', audio: yungBwoyTrack, credit: 'The supplied filename identifies Yung Bwoy and a Dogg Hustle feature; confirm full credits.' },
+      { title: 'They Don’t Want', type: 'Single', genre: 'Hip-Hop / Afrobeat', audio: yungBwoyTrack, credit: 'Supplied audio identifies Yung Bwoy and Dogg Hustle as a feature; confirm full credits.' },
     ],
   },
   {
     id: 'bbg', name: 'B.B.G', initials: 'BBG', genres: 'Genre to confirm',
     bio: 'Temporary demo profile for B.B.G. Replace this introduction, location, genres, and professional details with information approved by the artist.',
     songs: [
-      { title: 'Mac Hagar', type: 'Release details to confirm', genre: 'Genre to confirm', audio: macHagarTrack, credit: 'Assigned to B.B.G as specified by the project owner; confirm title, genre, and release credits.' },
-      { title: 'Dark Mode', type: 'Release details to confirm', genre: 'Genre to confirm', audio: darkModeTrack, credit: 'Assigned to B.B.G as specified by the project owner; confirm title, genre, and release credits.' },
+      { title: 'Mac Hagar', type: 'Release details to confirm', genre: 'Genre to confirm', audio: macHagarTrack, credit: 'Assigned to B.B.G by the project owner; confirm title, genre, and release credits.' },
+      { title: 'Dark Mode', type: 'Release details to confirm', genre: 'Genre to confirm', audio: darkModeTrack, credit: 'Assigned to B.B.G by the project owner; confirm title, genre, and release credits.' },
     ],
   },
 ];
@@ -109,7 +109,7 @@ function ArtistProfileDialog() {
 
           <section className="sample-profile-section">
             <span className="sample-profile-label">ABOUT THE ARTIST</span>
-            <p className="sample-profile-bio">{activeProfile.bio}</p>
+            <p class="sample-profile-bio">{activeProfile.bio}</p>
           </section>
 
           <section className="sample-profile-section" id="sample-discography">
@@ -138,7 +138,7 @@ function ArtistProfileDialog() {
             <div><span className="sample-profile-label">OFFICIAL LINKS</span><h2>Follow & connect</h2><p>Add artist-managed accounts and a press/EPK link after verification.</p></div>
             <div className="sample-link-pills"><span><Instagram size={15}/> Instagram · add official link</span><span><Youtube size={15}/> YouTube · add official link</span><span><ExternalLink size={15}/> Press kit · add verified link</span><span><ArrowUpRight size={15}/> New releases · confirm</span></div>
           </section>
-          <footer className="sample-profile-footer"><BadgeCheck size={15}/> Demo content only. Confirm all release metadata, rights, credits, bios, contact details, and official links with each artist. The Dogg Hustle upload remains a separate catalog sample and is not assigned to these three artist profiles.</footer>
+          <footer className="sample-profile-footer"><BadgeCheck size={15}/> Demo content only. Confirm all release metadata, rights, credits, bios, contact details, and official links with each artist. Faded remains a separate Dogg Hustle sample.</footer>
         </div>
       </section>
     </div>}
