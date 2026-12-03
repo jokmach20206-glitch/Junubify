@@ -2,12 +2,14 @@ import React, { useEffect, useRef, useState } from 'react';
 import { createRoot } from 'react-dom/client';
 import App from './App.jsx';
 import JunubifyEnhancements from './enhancements.jsx';
+import LocalMusicLibrary from './local-music.jsx';
 import ProductionReadiness from './production.jsx';
 import './styles.css';
 import './mobile.css';
 import './search-enhancements.css';
 import './professional-search.css';
 import './enhancements.css';
+import './local-music.css';
 import './trending-offline.css';
 import './mobile-compat.css';
 
@@ -22,7 +24,6 @@ class AppErrorBoundary extends React.Component {
   }
 
   componentDidCatch(error, info) {
-    // Keep diagnostics in the browser console without exposing implementation details to listeners.
     console.error('Junubify render error:', error, info.componentStack);
   }
 
@@ -58,6 +59,7 @@ createRoot(container).render(
       <>
         <App />
         <JunubifyEnhancements />
+        <LocalMusicLibrary />
         <ProductionReadiness />
       </>
     </AppErrorBoundary>
