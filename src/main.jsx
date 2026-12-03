@@ -4,6 +4,8 @@ import App from './App.jsx';
 import JunubifyEnhancements from './enhancements.jsx';
 import LocalMusicLibrary from './local-music.jsx';
 import ProductionReadiness from './production.jsx';
+import './sample-artist-profile-entry.js';
+import './sample-catalog.js';
 import './styles.css';
 import './mobile.css';
 import './search-enhancements.css';
