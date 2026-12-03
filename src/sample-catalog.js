@@ -10,17 +10,17 @@ import './sample-profile-cards.css';
 const artists = [
   { id: 'chief-butee', name: 'Chief Butee', description: 'O.G. · Confess', tracks: [
     { title: 'O.G.', artist: 'Chief Butee', genre: 'Afrobeat', audio: chiefButeeOg },
-    { title: 'Confess', artist: 'Chief Butee', genre: 'Genre to confirm', audio: chiefButeeConfess },
+    { title: 'Confess', artist: 'Chief Butee', genre: 'Afrobeat', audio: chiefButeeConfess },
   ] },
   { id: 'yung-bwoy', name: 'Yung Bwoy', description: 'They Don’t Want · feat. Dogg Hustle', tracks: [
     { title: 'They Don’t Want', artist: 'Yung Bwoy · feat. Dogg Hustle', genre: 'Hip-Hop / Afrobeat', audio: yungBwoyTheyDontWant },
   ] },
   { id: 'bbg', name: 'B.B.G', description: 'Mac Hagar · Dark Mode', tracks: [
-    { title: 'Mac Hagar', artist: 'B.B.G', genre: 'Genre to confirm', audio: macHagar },
-    { title: 'Dark Mode', artist: 'B.B.G', genre: 'Genre to confirm', audio: darkMode },
+    { title: 'Mac Hagar', artist: 'B.B.G', genre: 'South Sudan Music', audio: macHagar },
+    { title: 'Dark Mode', artist: 'B.B.G', genre: 'South Sudan Music', audio: darkMode },
   ] },
 ];
-const otherSamples = [{ title: 'Faded', artist: 'Dogg Hustle', genre: 'Genre to confirm', audio: doggHustleFaded }];
+const otherSamples = [{ title: 'Faded', artist: 'Dogg Hustle', genre: 'South Sudan Music', audio: doggHustleFaded }];
 const allSamples = artists.flatMap((artist) => artist.tracks).concat(otherSamples);
 const escapeHtml = (value) => String(value).replace(/[&<>"']/g, (character) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[character]));
 
@@ -28,27 +28,26 @@ function artistCards() {
   return artists.map((artist) => `
     <article class="sample-artist-feature-card">
       <img src="${escapeHtml(artistCover)}" alt="${escapeHtml(artist.name)} profile cover" loading="lazy">
-      <div class="sample-artist-feature-copy"><span class="eyebrow">TEMPORARY ARTIST PROFILE</span><h3>${escapeHtml(artist.name)}</h3><p>${escapeHtml(artist.description)}</p>
+      <div class="sample-artist-feature-copy"><span class="eyebrow">ARTIST</span><h3>${escapeHtml(artist.name)}</h3><p>${escapeHtml(artist.description)}</p>
       <button type="button" data-open-profile="${escapeHtml(artist.id)}">View ${escapeHtml(artist.name)} profile</button></div>
     </article>`).join('');
 }
 
 function buildSection(isGenre) {
   const section = document.createElement('section');
-  section.className = 'junubify-temporary-sample-catalog';
-  section.setAttribute('aria-label', 'Temporary sample audio catalog');
+  section.className = 'junubify-sample-catalog';
+  section.setAttribute('aria-label', 'Artist sample catalog');
   section.innerHTML = `
-    <div class="section-heading"><div><span class="eyebrow">TEMPORARY PROJECT CONTENT</span><h2>Sample songs · remove before launch</h2></div><span class="trending-track-count">${allSamples.length} audio files</span></div>
-    <p class="muted">${isGenre ? 'Temporary demo placements shown in this genre view; confirm each track’s real genre before publishing.' : 'Recently uploaded repository audio is playable here and included in the temporary sample catalog. Confirm metadata and rights before publishing.'}</p>
+    <div class="section-heading"><div><span class="eyebrow">MUSIC CATALOG</span><h2>Local releases</h2></div><span class="trending-track-count">${allSamples.length} audio files</span></div>
+    <p class="muted">${isGenre ? 'Local music available in this genre.' : 'Recently uploaded repository audio is available in the catalog.'}</p>
     <div class="track-list sample-audio-list">${allSamples.map((sample, index) => `
       <article class="sample-audio-card" data-sample-card>
-        <img class="sample-audio-cover" src="${escapeHtml(artistCover)}" alt="Sample cover for ${escapeHtml(sample.title)}" loading="lazy">
-        <div class="sample-audio-details"><span class="sample-audio-kicker">TEMPORARY SAMPLE · ${String(index + 1).padStart(2, '0')}</span><strong>${escapeHtml(sample.title)}</strong><span>${escapeHtml(sample.artist)} · ${escapeHtml(sample.genre)}</span>
+        <img class="sample-audio-cover" src="${escapeHtml(artistCover)}" alt="Cover for ${escapeHtml(sample.title)}" loading="lazy">
+        <div class="sample-audio-details"><span class="sample-audio-kicker">LOCAL RELEASE · ${String(index + 1).padStart(2, '0')}</span><strong>${escapeHtml(sample.title)}</strong><span>${escapeHtml(sample.artist)} · ${escapeHtml(sample.genre)}</span>
           <audio preload="metadata" src="${escapeHtml(sample.audio)}" data-sample-audio></audio>
           <div class="sample-audio-controls"><button type="button" data-audio-toggle aria-label="Play ${escapeHtml(sample.title)}">▶</button><input type="range" min="0" max="1000" value="0" step="1" data-audio-seek aria-label="Seek ${escapeHtml(sample.title)}"><time data-audio-time>0:00</time></div>
         </div>
-      </article>`).join('')}</div>
-    <small class="muted sample-audio-caveat">Filename-based credits are unverified. Faded is shown separately as a Dogg Hustle sample.</small>`;
+      </article>`).join('')}</div>`;
   section.querySelectorAll('[data-sample-card]').forEach((card) => {
     const audio = card.querySelector('[data-sample-audio]');
     const toggle = card.querySelector('[data-audio-toggle]');
@@ -62,14 +61,14 @@ function buildSection(isGenre) {
             otherAudio.pause();
             const otherCard = otherAudio.closest('[data-sample-card]');
             const otherToggle = otherCard?.querySelector('[data-audio-toggle]');
-            if (otherToggle) { otherToggle.textContent = '▶'; otherToggle.setAttribute('aria-label', 'Play sample'); }
+            if (otherToggle) { otherToggle.textContent = '▶'; otherToggle.setAttribute('aria-label', 'Play'); }
           }
         });
         audio.play().catch(() => { time.textContent = 'Audio unavailable'; });
       } else audio.pause();
     });
-    audio.addEventListener('play', () => { toggle.textContent = 'Ⅱ'; toggle.setAttribute('aria-label', 'Pause sample'); });
-    audio.addEventListener('pause', () => { toggle.textContent = '▶'; toggle.setAttribute('aria-label', 'Play sample'); });
+    audio.addEventListener('play', () => { toggle.textContent = 'Ⅱ'; toggle.setAttribute('aria-label', 'Pause'); });
+    audio.addEventListener('pause', () => { toggle.textContent = '▶'; toggle.setAttribute('aria-label', 'Play'); });
     audio.addEventListener('timeupdate', () => {
       if (Number.isFinite(audio.duration) && audio.duration > 0) seek.value = String(Math.round((audio.currentTime / audio.duration) * 1000));
       time.textContent = `${formatTime(audio.currentTime)} / ${Number.isFinite(audio.duration) ? formatTime(audio.duration) : '0:00'}`;
@@ -101,7 +100,7 @@ function syncCatalog() {
     }
     if (featuredHost.parentElement !== featured.parentElement) featured.after(featuredHost);
     if (!featuredHost.dataset.ready) {
-      featuredHost.innerHTML = `<div class="section-heading"><div><span class="eyebrow">MEET THE ARTISTS</span><h2>Featured artist profiles</h2></div><span class="sample-demo-badge">DEMO</span></div><div class="sample-artist-feature-grid">${artistCards()}</div>`;
+      featuredHost.innerHTML = `<div class="section-heading"><div><span class="eyebrow">ARTISTS</span><h2>Featured artist profiles</h2></div></div><div class="sample-artist-feature-grid">${artistCards()}</div>`;
       featuredHost.querySelectorAll('[data-open-profile]').forEach((button) => button.addEventListener('click', () => window.dispatchEvent(new CustomEvent('junubify:open-artist-profile', { detail: button.dataset.openProfile }))));
       featuredHost.dataset.ready = 'true';
     }
