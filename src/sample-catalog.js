@@ -28,7 +28,6 @@ function renderArtistProfiles() {
       <div class="section-heading"><div><span class="eyebrow">ARTISTS</span><h2>Featured artist profiles</h2></div>
         <div class="artist-carousel-controls"><button type="button" data-artist-scroll="left" aria-label="Scroll artists left">‹</button><button type="button" data-artist-scroll="right" aria-label="Scroll artists right">›</button></div>
       </div>
-      <label class="artist-directory-search"><span aria-hidden="true">⌕</span><input type="search" placeholder="Search artists" aria-label="Search artist profiles"></label>
       <div class="sample-artist-carousel" tabindex="0" aria-label="Artist profiles">${artists.map((artist) => `
         <article class="sample-artist-feature-card" role="button" tabindex="0" data-artist-card="${escapeHtml(artist.id)}" aria-label="Open ${escapeHtml(artist.name)} profile">
           <img src="${escapeHtml(artistCover)}" alt="${escapeHtml(artist.name)} profile cover" loading="lazy">
@@ -48,12 +47,6 @@ function renderArtistProfiles() {
     });
     profileSection.querySelectorAll('[data-artist-scroll]').forEach((button) => {
       button.addEventListener('click', () => carousel.scrollBy({ left: button.dataset.artistScroll === 'left' ? -300 : 300, behavior: 'smooth' }));
-    });
-    profileSection.querySelector('.artist-directory-search').addEventListener('input', (event) => {
-      const needle = event.currentTarget.querySelector('input').value.trim().toLowerCase();
-      profileSection.querySelectorAll('[data-artist-card]').forEach((card) => {
-        card.hidden = needle && !card.textContent.toLowerCase().includes(needle);
-      });
     });
   }
 
