@@ -1,0 +1,39 @@
+/* Horizontal artist discovery and weekly music spotlight. */
+.sample-featured-artists { margin: 30px 0; }
+.sample-featured-artists .section-heading { align-items: end; }
+.sample-artist-carousel { display: grid; grid-auto-columns: minmax(205px, 30%); grid-auto-flow: column; gap: 14px; overflow-x: auto; overscroll-behavior-inline: contain; scroll-snap-type: x mandatory; scrollbar-width: thin; padding: 2px 2px 12px; }
+.sample-artist-carousel::-webkit-scrollbar { height: 6px; }
+.sample-artist-carousel::-webkit-scrollbar-thumb { border-radius: 99px; background: rgba(120,221,176,.38); }
+.sample-artist-feature-card { scroll-snap-align: start; cursor: pointer; transition: transform .18s ease,border-color .18s ease,box-shadow .18s ease; }
+.sample-artist-feature-card:hover,.sample-artist-feature-card:focus-visible { transform: translateY(-3px); border-color: rgba(120,221,176,.5); box-shadow: 0 12px 30px rgba(0,0,0,.24); outline: none; }
+.sample-artist-feature-card[hidden] { display: none; }
+.artist-card-open-hint { color: #81dfb2; font-size: 11px; font-weight: 750; }
+.artist-carousel-controls { display: flex; gap: 8px; }
+.artist-carousel-controls button { display: grid; width: 36px; height: 36px; place-items: center; border: 1px solid rgba(215,231,220,.15); border-radius: 50%; color: #e7f2eb; background: #142019; font-size: 24px; cursor: pointer; }
+.artist-directory-search { display: flex; width: min(100%,360px); align-items: center; gap: 8px; margin: 0 0 14px; padding: 0 12px; border: 1px solid rgba(215,231,220,.12); border-radius: 11px; color: #94a79b; background: #0e1713; }
+.artist-directory-search input { width: 100%; min-width: 0; height: 40px; border: 0; outline: 0; color: #edf6f0; background: transparent; font: inherit; font-size: 13px; }
+.sample-artist-feature-card > img { aspect-ratio: 1; object-fit: cover; }
+.weekly-track-spotlight { display: grid; grid-template-columns: minmax(180px,.85fr) minmax(0,1.15fr); align-items: stretch; gap: 0; overflow: hidden; padding: 0; border: 1px solid rgba(239,192,110,.28); border-radius: 18px; background: radial-gradient(ellipse at 75% 0%,rgba(232,167,73,.15),transparent 44%),linear-gradient(135deg,#16231b,#0b120e 75%); box-shadow: 0 16px 42px rgba(0,0,0,.27); }
+.weekly-spotlight-art { position: relative; min-height: 220px; overflow: hidden; background: #0a110e; }
+.weekly-spotlight-art::after { position: absolute; inset: 0; background: linear-gradient(0deg,rgba(5,9,7,.55),transparent 70%); content: ''; }
+.weekly-spotlight-art img { display: block; width: 100%; height: 100%; min-height: 220px; object-fit: cover; }
+.weekly-spotlight-ribbon { position: absolute; z-index: 1; top: 16px; left: 16px; padding: 7px 10px; border: 1px solid rgba(255,230,174,.38); border-radius: 999px; color: #ffe4ad; background: rgba(26,22,12,.76); font-size: 9px; font-weight: 900; letter-spacing: .13em; }
+.weekly-spotlight-number { position: absolute; z-index: 1; right: 14px; bottom: 8px; color: rgba(255,239,210,.88); font-size: 35px; font-weight: 900; letter-spacing: -.08em; text-shadow: 0 5px 25px #000; }
+.weekly-spotlight-sparkle { position: absolute; z-index: 1; right: 20px; top: 52px; color: #ffe0a0; font-size: 40px; text-shadow: 0 0 24px rgba(255,198,90,.8); animation: weekly-sparkle 2.8s ease-in-out infinite; }
+@keyframes weekly-sparkle { 50% { transform: rotate(20deg) scale(1.13); opacity: .7; } }
+.weekly-spotlight-copy { display: flex; flex-direction: column; align-items: flex-start; justify-content: center; gap: 9px; padding: clamp(18px,4vw,34px); }
+.weekly-spotlight-copy > .eyebrow { color: #f0c77e; }
+.weekly-spotlight-copy h2 { margin: 0; font-size: clamp(25px,4vw,42px); letter-spacing: -.04em; }
+.weekly-spotlight-copy p { margin: 0; color: #d3ded6; font-size: 15px; }
+.weekly-spotlight-note { color: #9eada4; font-size: 12px; }
+.weekly-spotlight-copy button { display: inline-flex; min-height: 43px; align-items: center; gap: 9px; margin-top: 5px; padding: 0 16px; border: 0; border-radius: 999px; color: #11170f; background: linear-gradient(110deg,#f3d48f,#84e2b1); font: inherit; font-weight: 850; cursor: pointer; }
+.weekly-spotlight-copy button:hover { filter: brightness(1.07); }
+@media (max-width:700px) {
+  .sample-artist-carousel { grid-auto-columns: minmax(160px,72%); gap: 11px; }
+  .sample-artist-feature-card > img { aspect-ratio: 1.25; }
+  .sample-artist-feature-copy { padding: 12px; }
+  .sample-artist-feature-copy h3 { font-size: 17px; }
+  .weekly-track-spotlight { grid-template-columns: minmax(0,1fr); }
+  .weekly-spotlight-art,.weekly-spotlight-art img { min-height: 180px; max-height: 250px; }
+  .weekly-spotlight-copy { padding: 18px; }
+}
