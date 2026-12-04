@@ -1,1 +1,1 @@
-import './profile-player.jsx';
+import './all-songs-player.jsx';
