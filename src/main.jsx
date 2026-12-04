@@ -16,6 +16,7 @@ import './enhancements.css';
 import './local-music.css';
 import './trending-offline.css';
 import './mobile-compat.css';
+import './profile-seekbar-restore.css';
 
 class AppErrorBoundary extends React.Component {
   constructor(props) {

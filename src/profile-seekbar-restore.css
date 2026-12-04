@@ -1,0 +1,45 @@
+/* Restore the profile-row seek bar and play-button styling from before the last CSS change. */
+.profile-track-row .profile-track-controls {
+  grid-template-columns: 42px minmax(80px,1fr) 38px auto !important;
+  gap: 12px !important;
+}
+.profile-track-row .profile-track-timeline {
+  display: grid !important;
+  min-width: 0;
+  align-items: initial;
+  justify-content: initial;
+  gap: 3px;
+}
+.profile-track-row .profile-track-timeline input {
+  display: block !important;
+  width: 100%;
+  min-width: 0;
+  accent-color: #78ddb0;
+}
+.profile-track-row .profile-track-timeline div {
+  display: flex !important;
+  justify-content: space-between !important;
+  min-width: 0;
+  padding: 0;
+  border: 0;
+  border-radius: 0;
+  color: #9ca9a2;
+  background: transparent;
+  font-size: 10px;
+}
+.profile-track-row .profile-track-timeline time:first-child,
+.profile-track-row.is-playing .profile-track-timeline time:first-child {
+  display: inline !important;
+}
+.profile-track-row .profile-track-timeline time:first-child::after {
+  content: none !important;
+}
+.profile-track-row.is-playing .profile-play-button {
+  box-shadow: none !important;
+}
+@media (max-width: 700px) {
+  .profile-track-row .profile-track-controls {
+    grid-template-columns: 36px minmax(45px,1fr) 32px !important;
+    gap: 7px !important;
+  }
+}
