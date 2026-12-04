@@ -1,71 +1,42 @@
-/* Spotify-inspired responsive artist and song cards. */
-.artist-profile-redesign { background: #101411; }
-.artist-profile-redesign .sample-profile-topbar { position: sticky; top: 0; z-index: 3; }
-.profile-back-button { display: grid; width: 40px; height: 40px; place-items: center; border: 0; border-radius: 50%; color: #eef6f2; background: rgba(255,255,255,.1); cursor: pointer; }
-.artist-profile-redesign .sample-profile-scroll { padding-top: 14px; }
-.artist-profile-redesign .sample-artist-tabs { position: sticky; z-index: 2; top: 0; padding: 8px 0 12px; background: #101411; }
-.artist-profile-redesign .sample-artist-tabs button { border-color: transparent; background: #262a27; }
-.artist-profile-redesign .sample-artist-tabs button.active { color: #06120d; background: #7be2b1; }
-.artist-profile-banner { display: flex; min-height: clamp(220px,38vh,390px); align-items: end; padding: clamp(20px,5vw,36px); border-radius: 16px 16px 0 0; background-position: center 32%; background-size: cover; }
-.artist-profile-banner-copy h1 { margin: 8px 0; color: white; font-size: clamp(38px,8vw,72px); font-weight: 850; letter-spacing: -.055em; line-height: .98; }
-.artist-profile-banner-copy p { display: flex; align-items: center; gap: 7px; margin: 0; color: #e0e9e3; font-size: 13px; }
-.artist-profile-actions-bar { display: flex; align-items: center; gap: 12px; padding: 16px 4px; border-bottom: 1px solid rgba(215,231,220,.1); }
-.artist-profile-track-count { display: flex; align-items: center; gap: 8px; flex: 1; color: #aab8ae; font-size: 13px; }
-.artist-follow-button,.artist-shuffle-button,.artist-share-button { display: inline-flex; min-height: 40px; align-items: center; justify-content: center; gap: 8px; padding: 0 16px; border: 1px solid rgba(215,231,220,.2); border-radius: 999px; color: #f0f7f2; background: #171d19; font: inherit; font-size: 13px; font-weight: 750; cursor: pointer; }
-.artist-follow-button.following { border-color: #77dcac; color: #82e2b4; }
-.artist-shuffle-button { border: 0; color: #0a1710; background: #78ddb0; }
-.artist-profile-sections { display: flex; gap: 26px; padding: 14px 6px; border-bottom: 1px solid rgba(215,231,220,.08); }
-.artist-profile-sections a { color: #b7c1ba; font-size: 14px; font-weight: 700; text-decoration: none; }
-.artist-profile-sections a:first-child { color: #86e3b5; }
-.artist-popular-section { margin-top: 23px; }
-.artist-catalog-search { display: flex; max-width: 470px; align-items: center; gap: 10px; margin: 0 0 14px; padding: 0 14px; border: 1px solid rgba(215,231,220,.13); border-radius: 12px; color: #aab9b0; background: #0c120f; }
-.artist-catalog-search:focus-within { border-color: #73dbaa; }
-.artist-catalog-search input { width: 100%; min-width: 0; height: 44px; border: 0; outline: 0; color: #eef6f2; background: transparent; font: inherit; font-size: 13px; }
-.artist-search-results { display: grid; gap: 5px; max-width: 570px; margin-bottom: 14px; padding: 7px; border: 1px solid rgba(215,231,220,.1); border-radius: 12px; background: #0c120f; }
-.artist-search-results button { display: flex; min-width: 0; align-items: center; gap: 10px; padding: 8px; border: 0; border-radius: 8px; color: #eff7f2; background: transparent; text-align: left; cursor: pointer; }
-.artist-search-results button:hover { background: rgba(120,221,176,.1); }
-.artist-search-results button img { width: 42px; height: 42px; border-radius: 7px; object-fit: cover; }
-.artist-search-results button span { display: grid; flex: 1; min-width: 0; gap: 3px; }
-.artist-search-results button small,.artist-search-results p { overflow: hidden; color: #9eada5; text-overflow: ellipsis; white-space: nowrap; }
-.artist-search-results p { margin: 8px; font-size: 13px; }
-.artist-popular-list { display: grid; gap: 7px; }
-.artist-ranked-song { display: grid; grid-template-columns: 24px 54px minmax(0,1fr); align-items: center; gap: 12px; padding: 8px; border-radius: 12px; }
-.artist-ranked-song:hover { background: rgba(255,255,255,.045); }
-.artist-song-rank { color: #9eada5; text-align: center; font-size: 14px; }
-.artist-song-art { width: 54px; height: 54px; border-radius: 8px; object-fit: cover; }
-.profile-track-row { display: grid; grid-template-columns: minmax(0,1fr); min-width: 0; padding: 0; border: 0; background: transparent; }
-.profile-track-row > .sample-artwork-image,.profile-track-row > .sample-song-meta { display: none; }
-.profile-track-row > audio { display: none; }
-.profile-track-row .profile-track-controls { display: grid; grid-template-columns: 42px minmax(80px,1fr) 38px auto; align-items: center; gap: 12px; min-width: 0; }
-.profile-play-button { display: grid; width: 42px; height: 42px; place-items: center; border: 0; border-radius: 50%; color: #07110e; background: #78ddb0; cursor: pointer; }
-.profile-track-timeline { display: grid; min-width: 0; gap: 3px; }
-.profile-track-timeline input { width: 100%; min-width: 0; accent-color: #78ddb0; }
-.profile-track-timeline div { display: flex; justify-content: space-between; color: #9ca9a2; font-size: 10px; font-variant-numeric: tabular-nums; }
-.profile-icon-action { display: grid; width: 36px; height: 36px; place-items: center; border: 0; border-radius: 50%; color: #aab9b0; background: transparent; cursor: pointer; }
-.profile-icon-action.is-liked { color: #78ddb0; }
-.artist-about-section,.artist-profile-redesign .sample-profile-details { padding: 20px; border: 1px solid rgba(215,231,220,.1); border-radius: 14px; background: #151c17; }
-.artist-about-section h2 { margin: 8px 0 0; font-size: 20px; }
-.artist-fact-grid { display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); gap: 10px; margin-top: 18px; }
-.artist-fact-grid > div { display: grid; gap: 5px; padding: 12px; border-radius: 10px; background: rgba(255,255,255,.04); }
-.artist-fact-grid span { color: #9ba99f; font-size: 11px; }
-.artist-fact-grid strong { font-size: 13px; }
-.artist-profile-redesign .sample-profile-details dl { margin-bottom: 16px; }
-.artist-profile-redesign .sample-profile-follow { display: none; }
-.artist-empty-state { padding: 18px; color: #9eada5; }
+/* The detailed seek bar remains in the full-screen player; keep profile rows clean. */
+.profile-track-row .profile-track-controls {
+  grid-template-columns: 42px minmax(0,1fr) 38px auto;
+}
+
+/* Replace the long track progress line with a compact playback indicator. */
+.profile-track-timeline {
+  display: flex !important;
+  min-width: 0;
+  align-items: center;
+  justify-content: center;
+}
+.profile-track-timeline input {
+  display: none !important;
+}
+.profile-track-timeline div {
+  justify-content: center;
+  min-width: 42px;
+  padding: 5px 8px;
+  border: 1px solid rgba(120,221,176,.2);
+  border-radius: 999px;
+  color: #aab9b0;
+  background: rgba(120,221,176,.07);
+  font-size: 10px;
+  line-height: 1;
+}
+.profile-track-timeline time:first-child { display: none; }
+.profile-track-row.is-playing .profile-track-timeline div {
+  border-color: rgba(120,221,176,.45);
+  color: #8ce2b7;
+  background: rgba(120,221,176,.12);
+}
+.profile-track-row.is-playing .profile-track-timeline time:first-child { display: inline; }
+.profile-track-row.is-playing .profile-track-timeline time:first-child::after { content: ' / '; color: #718078; }
+.profile-track-row.is-playing .profile-play-button {
+  box-shadow: 0 0 0 5px rgba(120,221,176,.12), 0 0 24px rgba(120,221,176,.28);
+}
 
 @media (max-width: 700px) {
-  .artist-profile-redesign.sample-profile-dialog { width: 100%; max-height: 96dvh; border-radius: 16px 16px 0 0; }
-  .artist-profile-redesign .sample-profile-scroll { padding: 10px 14px max(24px,env(safe-area-inset-bottom)); }
-  .artist-profile-banner { min-height: 250px; margin: 0 -14px; border-radius: 0; background-position: center 28%; }
-  .artist-profile-actions-bar { flex-wrap: wrap; gap: 8px; }
-  .artist-profile-track-count { flex-basis: 100%; }
-  .artist-follow-button,.artist-shuffle-button,.artist-share-button { min-height: 38px; padding: 0 12px; font-size: 11px; }
-  .artist-profile-sections { gap: 20px; }
-  .artist-ranked-song { grid-template-columns: 20px 46px minmax(0,1fr); gap: 8px; padding: 7px 2px; }
-  .artist-song-art { width: 46px; height: 46px; }
-  .profile-track-row .profile-track-controls { grid-template-columns: 36px minmax(45px,1fr) 32px; gap: 7px; }
-  .profile-play-button { width: 36px; height: 36px; }
-  .profile-track-row .offline-download-button { grid-column: 2 / 4; justify-self: end; min-height: 30px; padding: 0 8px; }
-  .artist-fact-grid { grid-template-columns: 1fr; }
-  .artist-profile-redesign .sample-profile-details { padding: 15px; }
+  .profile-track-row .profile-track-controls { grid-template-columns: 36px minmax(0,1fr) 32px auto; gap: 7px; }
+  .profile-track-timeline div { min-width: 38px; padding: 5px 6px; font-size: 9px; }
 }
