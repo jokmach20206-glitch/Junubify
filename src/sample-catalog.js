@@ -28,7 +28,7 @@ function renderArtistProfiles() {
     host.setAttribute('aria-label', 'Featured artist profiles');
     const root = createRoot(host);
     host.__artistCarouselRoot = root;
-    root.render(<ArtistCarousel title="Featured artist profiles" items={artists} />);
+    root.render(React.createElement(ArtistCarousel, { title: 'Featured artist profiles', items: artists }));
   }
   if (featuredReleases.nextElementSibling !== host) featuredReleases.after(host);
 }

@@ -33,7 +33,17 @@ const allSongs = profiles.flatMap((profile) => profile.songs.map((song) => ({ ..
 const timeLabel = (value) => `${Math.floor((Number(value) || 0) / 60)}:${String(Math.floor((Number(value) || 0) % 60)).padStart(2, '0')}`;
 
 function readLiked() {
-  try { return JSON.parse(localStorage.getItem('junubify-liked-tracks') || '{}'); } catch { return {}; }
+  try {
+    const value = JSON.parse(localStorage.getItem('junubify-liked-tracks') || '{}');
+    return value && typeof value === 'object' && !Array.isArray(value) ? value : {};
+  } catch { return {}; }
+}
+
+function readStoredObject(key) {
+  try {
+    const value = JSON.parse(localStorage.getItem(key) || '{}');
+    return value && typeof value === 'object' && !Array.isArray(value) ? value : {};
+  } catch { return {}; }
 }
 
 function TrackRow({ song, liked, onToggleLike }) {
@@ -82,10 +92,9 @@ function ArtistProfileDialog() {
   const [notice, setNotice] = useState('');
   const [query, setQuery] = useState('');
   const [likedTracks, setLikedTracks] = useState(readLiked);
-  const [followed, setFollowed] = useState(() => {
-    try { return JSON.parse(localStorage.getItem('junubify-followed-artists') || '{}'); } catch { return {}; }
-  });
+  const [followed, setFollowed] = useState(() => readStoredObject('junubify-followed-artists'));
   const dialogRef = useRef(null);
+  const scrollRef = useRef(null);
   const activeProfile = profiles.find((profile) => profile.id === activeId) || profiles[0];
   const searchResults = useMemo(() => {
     const needle = query.trim().toLowerCase();
@@ -117,6 +126,12 @@ function ArtistProfileDialog() {
   }, []);
 
   useEffect(() => {
+    if (!open) return;
+    if (scrollRef.current) scrollRef.current.scrollTop = 0;
+    setQuery('');
+  }, [activeId, open]);
+
+  useEffect(() => {
     if (!open) return undefined;
     const onKeyDown = (event) => { if (event.key === 'Escape') setOpen(false); };
     document.addEventListener('keydown', onKeyDown);
@@ -130,8 +145,7 @@ function ArtistProfileDialog() {
 
   const toggleLike = (song) => {
     const nextLiked = { ...readLiked() };
-    let nextSnapshots = {};
-    try { nextSnapshots = JSON.parse(localStorage.getItem('junubify-liked-track-snapshots') || '{}'); } catch { nextSnapshots = {}; }
+    const nextSnapshots = { ...readStoredObject('junubify-liked-track-snapshots') };
     if (nextLiked[song.id]) {
       delete nextLiked[song.id];
       delete nextSnapshots[song.id];
@@ -168,7 +182,7 @@ function ArtistProfileDialog() {
   const selectSearchResult = (song) => {
     setActiveId(song.artistId);
     setQuery('');
-    window.setTimeout(() => document.getElementById('sample-discography')?.scrollIntoView({ behavior: 'smooth', block: 'start' }), 0);
+    if (scrollRef.current) scrollRef.current.scrollTop = 0;
   };
 
   return <>
@@ -177,12 +191,15 @@ function ArtistProfileDialog() {
       <section ref={dialogRef} tabIndex={-1} className="sample-profile-dialog artist-profile-redesign" role="dialog" aria-modal="true" aria-labelledby="sample-profile-name">
         <header className="sample-profile-topbar"><button className="profile-back-button" type="button" onClick={() => setOpen(false)} aria-label="Back to music"><ArrowLeft size={20}/></button><div><span className="sample-profile-label">JUNUBIFY · ARTIST</span><strong>{activeProfile.name}</strong></div><button type="button" className="sample-profile-icon-button" onClick={() => setOpen(false)} aria-label="Close artist profile"><X size={19}/></button></header>
         {notice && <p className="sample-profile-notice" role="status">{notice}</p>}
-        <div className="sample-profile-scroll">
+        <div className="sample-profile-scroll" ref={scrollRef}>
           <nav className="sample-artist-tabs" aria-label="Choose an artist">{profiles.map((profile) => <button key={profile.id} type="button" className={profile.id === activeId ? 'active' : ''} onClick={() => { setActiveId(profile.id); setNotice(''); }}>{profile.name}</button>)}</nav>
           <section className="artist-profile-banner" style={{ backgroundImage: `linear-gradient(0deg, rgba(6,12,10,.96) 0%, rgba(6,12,10,.48) 60%, rgba(6,12,10,.1)), url("${artistCover}")` }}>
             <div className="artist-profile-banner-copy"><span className="sample-profile-label"><BadgeCheck size={14}/> JUNUBIFY ARTIST</span><h1 id="sample-profile-name">{activeProfile.name}</h1><p><MapPin size={14}/> South Sudan <span>·</span> {activeProfile.genres}</p></div>
           </section>
-          <div className="artist-profile-actions-bar"><div className="artist-profile-track-count"><Disc3 size={17}/><span>{activeProfile.songs.length} releases</span></div><button type="button" className={`artist-follow-button ${followed[activeProfile.id] ? 'following' : ''}`} onClick={toggleFollow}>{followed[activeProfile.id] ? 'Following' : 'Follow artist'}</button><button type="button" className="artist-shuffle-button" onClick={() => window.dispatchEvent(new CustomEvent('junubify:play-track', { detail: activeProfile.songs[0].id }))}><Shuffle size={17}/> Play music</button><button type="button" className="artist-share-button" onClick={shareProfile}><Share2 size={16}/> Share</button></div>
+          <div className="artist-profile-actions-bar"><div className="artist-profile-track-count"><Disc3 size={17}/><span>{activeProfile.songs.length} releases</span></div><button type="button" className={`artist-follow-button ${followed[activeProfile.id] ? 'following' : ''}`} onClick={toggleFollow}>{followed[activeProfile.id] ? 'Following' : 'Follow artist'}</button><button type="button" className="artist-shuffle-button" disabled={!activeProfile.songs.length} onClick={() => {
+            const firstSong = activeProfile.songs[0];
+            if (firstSong) window.dispatchEvent(new CustomEvent('junubify:play-track', { detail: firstSong.id }));
+          }}><Shuffle size={17}/> Play music</button><button type="button" className="artist-share-button" onClick={shareProfile}><Share2 size={16}/> Share</button></div>
           <nav className="artist-profile-sections" aria-label="Artist sections"><a href="#sample-discography">Music</a><a href="#artist-about">About</a><a href="#artist-connect">Connect</a></nav>
           <section className="sample-profile-section artist-popular-section" id="sample-discography"><div className="sample-section-heading"><div><span className="sample-profile-label">POPULAR</span><h2><Disc3 size={20}/> Songs</h2></div><span>{activeProfile.songs.length} tracks</span></div>
             <label className="artist-catalog-search"><Search size={17}/><input type="search" value={query} onChange={(event) => setQuery(event.target.value)} placeholder="Search all songs and artists" aria-label="Search all artist songs" /></label>

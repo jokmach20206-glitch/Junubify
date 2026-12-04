@@ -26,12 +26,252 @@
 .artist-profile-redesign .profile-play-button svg { width: 16px; height: 16px; }
 .artist-profile-redesign .profile-icon-action { width: 32px; height: 32px; min-height: 32px; }
 .artist-profile-redesign .profile-icon-action svg { width: 16px; height: 16px; }
+.artist-profile-redesign .profile-play-button {
+  border: 0;
+  color: #062015;
+  background: linear-gradient(145deg,#a4f5c9,#55d99c);
+  box-shadow: 0 5px 16px rgba(72,218,153,.28);
+  transition: transform .18s ease, box-shadow .18s ease, filter .18s ease;
+}
+.artist-profile-redesign .profile-play-button:hover {
+  transform: scale(1.08);
+  filter: brightness(1.08);
+  box-shadow: 0 7px 22px rgba(72,218,153,.42);
+}
+.artist-profile-redesign .profile-play-button:active { transform: scale(.94); }
+.artist-profile-redesign .profile-icon-action {
+  border: 1px solid rgba(255,255,255,.12);
+  color: #cbd6cf;
+  background: #19241e;
+  transition: transform .18s ease, color .18s ease, background .18s ease, border-color .18s ease;
+}
+.artist-profile-redesign .profile-icon-action:hover {
+  transform: scale(1.08);
+  border-color: rgba(255,112,148,.55);
+  color: #ff829f;
+  background: rgba(255,91,132,.12);
+}
+.artist-profile-redesign .profile-icon-action.is-liked {
+  border-color: rgba(255,112,148,.52);
+  color: #ff6f94;
+  background: rgba(255,91,132,.15);
+  box-shadow: 0 0 16px rgba(255,91,132,.16);
+}
+.artist-profile-redesign .profile-play-button:focus-visible,
+.artist-profile-redesign .profile-icon-action:focus-visible {
+  outline: 2px solid #a4f5c9;
+  outline-offset: 3px;
+}
 .artist-profile-redesign .offline-download-button { min-height: 30px; font-size: 10px; }
 .artist-profile-redesign .offline-download-button svg { width: 13px; height: 13px; }
 .artist-profile-redesign .artist-catalog-search { min-height: 42px; border-radius: 999px; background: #171d19; }
 .artist-profile-redesign .artist-catalog-search input { appearance: none; -webkit-appearance: none; color: #eef6f2; background: transparent; box-shadow: none; }
 .artist-profile-redesign input[type="search"]::-webkit-search-cancel-button { filter: invert(1); }
 .artist-profile-redesign .artist-profile-banner { background-color: #111a15; }
+.artist-profile-redesign { color: #eef4ef; color-scheme: dark; }
+.artist-profile-redesign .profile-back-button {
+  display: grid;
+  width: 40px;
+  height: 40px;
+  flex: 0 0 auto;
+  place-items: center;
+  border: 1px solid rgba(215,231,220,.12);
+  border-radius: 50%;
+  color: #dce5dc;
+  background: #121c18;
+  cursor: pointer;
+}
+.artist-profile-redesign .sample-artist-tabs {
+  position: sticky;
+  top: 0;
+  z-index: 4;
+  flex-wrap: nowrap;
+  margin: -22px 0 16px;
+  padding: 12px 0;
+  overflow-x: auto;
+  border-bottom: 1px solid rgba(215,231,220,.1);
+  background: #0e1713;
+  scrollbar-width: none;
+}
+.artist-profile-redesign .sample-artist-tabs::-webkit-scrollbar { display: none; }
+.artist-profile-redesign .sample-artist-tabs button { flex: 0 0 auto; }
+.artist-profile-redesign .artist-profile-banner {
+  display: flex;
+  min-height: clamp(220px,32vw,340px);
+  align-items: flex-end;
+  margin: 0 0 16px;
+  padding: clamp(20px,4vw,38px);
+  overflow: hidden;
+  border: 1px solid rgba(215,231,220,.1);
+  border-radius: 16px;
+  background-position: center;
+  background-size: cover;
+}
+.artist-profile-redesign .artist-profile-banner-copy h1 {
+  margin: 10px 0 7px;
+  color: #f4f8f5;
+  font-size: clamp(30px,6vw,54px);
+  line-height: 1;
+  letter-spacing: -.04em;
+}
+.artist-profile-redesign .artist-profile-banner-copy p {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  margin: 0;
+  color: #d0d9d2;
+  font-size: 13px;
+}
+.artist-profile-redesign .artist-profile-actions-bar {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin: 0 0 14px;
+  padding: 12px;
+  border: 1px solid rgba(215,231,220,.1);
+  border-radius: 14px;
+  background: #111a15;
+}
+.artist-profile-redesign .artist-profile-track-count {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  margin-right: auto;
+  color: #c4d0c7;
+  font-size: 12px;
+}
+.artist-profile-redesign .artist-profile-actions-bar button {
+  display: inline-flex;
+  min-height: 38px;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  padding: 0 12px;
+  border: 1px solid rgba(215,231,220,.14);
+  border-radius: 999px;
+  font: inherit;
+  font-size: 12px;
+  font-weight: 700;
+  cursor: pointer;
+}
+.artist-profile-redesign .artist-profile-actions-bar button:disabled {
+  opacity: .5;
+  cursor: not-allowed;
+}
+.artist-profile-redesign .artist-profile-sections {
+  display: flex;
+  gap: 8px;
+  margin: 0 0 18px;
+  padding: 8px;
+  border: 1px solid rgba(215,231,220,.08);
+  border-radius: 12px;
+  background: #101914;
+}
+.artist-profile-redesign .artist-profile-sections a {
+  padding: 7px 12px;
+  border-radius: 999px;
+  font-size: 12px;
+}
+.artist-profile-redesign .artist-profile-sections a:hover,
+.artist-profile-redesign .artist-profile-sections a:focus-visible {
+  color: #07150e;
+  background: #7be2b1;
+  outline: none;
+}
+.artist-profile-redesign .artist-popular-list { display: grid; gap: 9px; }
+.artist-profile-redesign .artist-ranked-song {
+  display: grid;
+  grid-template-columns: 22px 48px minmax(0,1fr);
+  align-items: center;
+  gap: 10px;
+  min-width: 0;
+  padding: 8px;
+  border: 1px solid rgba(215,231,220,.09);
+  border-radius: 12px;
+  background: #111a15;
+}
+.artist-profile-redesign .artist-song-rank {
+  color: #8e9c92;
+  font-size: 12px;
+  text-align: center;
+}
+.artist-profile-redesign .artist-catalog-search {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin: 12px 0;
+  padding: 0 12px;
+  border: 1px solid rgba(215,231,220,.12);
+}
+.artist-profile-redesign .artist-catalog-search input {
+  width: 100%;
+  min-width: 0;
+  border: 0;
+  outline: none;
+}
+.artist-profile-redesign .artist-search-results {
+  display: grid;
+  gap: 6px;
+  margin: 0 0 12px;
+}
+.artist-profile-redesign .artist-search-results button {
+  display: flex;
+  min-height: 54px;
+  align-items: center;
+  gap: 10px;
+  padding: 7px 10px;
+  border: 1px solid rgba(215,231,220,.1);
+  border-radius: 10px;
+  color: #eef4ef;
+  background: #111a15;
+  text-align: left;
+  cursor: pointer;
+}
+.artist-profile-redesign .artist-search-results button img {
+  width: 38px;
+  height: 38px;
+  flex: 0 0 auto;
+  border-radius: 7px;
+  object-fit: cover;
+}
+.artist-profile-redesign .artist-search-results button span {
+  display: grid;
+  flex: 1;
+  gap: 3px;
+  min-width: 0;
+}
+.artist-profile-redesign .artist-search-results button small { color: #aab9b0; }
+.artist-profile-redesign .artist-empty-state {
+  padding: 20px;
+  border: 1px dashed rgba(215,231,220,.14);
+  border-radius: 12px;
+  color: #aab9b0;
+  text-align: center;
+}
+.artist-profile-redesign .artist-about-section h2 {
+  margin: 8px 0;
+  color: #eef4ef;
+  font-size: 22px;
+}
+.artist-profile-redesign .artist-fact-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit,minmax(130px,1fr));
+  gap: 9px;
+  margin-top: 16px;
+}
+.artist-profile-redesign .artist-fact-grid > div {
+  display: grid;
+  gap: 5px;
+  padding: 12px;
+  border: 1px solid rgba(215,231,220,.09);
+  border-radius: 10px;
+  background: #111a15;
+}
+.artist-profile-redesign .artist-fact-grid span { color: #8e9c92; font-size: 10px; }
+.artist-profile-redesign .artist-fact-grid strong { color: #e6eee8; font-size: 12px; }
+.artist-profile-redesign .sample-profile-details .sample-link-pills { display: flex; flex-wrap: wrap; gap: 7px; margin-top: 14px; }
+.artist-profile-redesign .sample-profile-details .sample-link-pills span { color: #c5d0c8; background: #171e19; }
 @media (min-width: 701px) {
   .artist-profile-redesign .artist-ranked-song { grid-template-columns: 22px 48px minmax(0,1fr); gap: 10px; }
   .artist-profile-redesign .artist-profile-actions-bar { gap: 8px; }
@@ -43,5 +283,10 @@
   .artist-profile-redesign .artist-profile-actions-bar { align-items: center; }
   .artist-profile-redesign .artist-profile-track-count { font-size: 11px; }
   .artist-profile-redesign .artist-catalog-search input { min-height: 38px; font-size: 13px; }
+  .artist-profile-redesign .artist-profile-banner { min-height: 220px; padding: 18px; }
+  .artist-profile-redesign .artist-profile-actions-bar { gap: 7px; padding: 9px; }
+  .artist-profile-redesign .artist-profile-actions-bar button { min-height: 34px; padding-inline: 9px; font-size: 10px; }
+  .artist-profile-redesign .profile-play-button { width: 38px; height: 38px; }
+  .artist-profile-redesign .profile-icon-action { width: 34px; height: 34px; }
   .sample-profile-dialog .sample-profile-icon-button { width: 36px; height: 36px; min-height: 36px; }
 }

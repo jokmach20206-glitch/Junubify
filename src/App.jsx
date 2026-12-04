@@ -44,6 +44,12 @@ const fallbackTracks = [initialTrack, yungTrack];
 const playlists = [
   { id: 'featured-og', name: 'O.G. · Chief Butee', subtitle: 'Featured release', cover: ogCoverUrl, genre: 'Afrobeat' },
 ];
+const sampleArtistProfileIds = {
+  'chief butee': 'chief-butee',
+  'yung bwoy': 'yung-bwoy',
+  'b.b.g': 'bbg',
+  'dogg hustle': 'dogg-hustle',
+};
 
 function readStoredObject(key) {
   try {
@@ -325,10 +331,14 @@ export default function App() {
   const libraryGenres = [...new Set(likedCatalog.map((track) => track.genre).filter((genre) => typeof genre === 'string' && genre.trim()))];
   const libraryTracks = likedCatalog.filter((track) => !libraryGenre || track.genre === libraryGenre);
 
-  const playTrack = async (track, queue = [], recordHistory = true) => {
+  const playTrack = async (track, queue = [], recordHistory = true, openPlayer = false) => {
     if (!track) return;
     if (playing?.id === track.id && audioRef.current) {
-      if (audioRef.current.paused) audioRef.current.play().catch(() => notify('Could not play this audio file.'));
+      if (openPlayer) setPlayerOpen(true);
+      if (audioRef.current.paused) {
+        window.dispatchEvent(new Event('junubify:main-audio-start'));
+        audioRef.current.play().catch(() => notify('Could not play this audio file.'));
+      }
       else audioRef.current.pause();
       return;
     }
@@ -340,6 +350,8 @@ export default function App() {
       const url = audioPath ? await createTrackAudioUrl(audioPath) : track.audioUrl;
       if (!url) return notify('Audio is not available for this track.');
       if (recordHistory && playing && playing.id !== track.id) setPlayHistory((history) => [playing, ...history].slice(0, 20));
+      window.dispatchEvent(new Event('junubify:main-audio-start'));
+      if (openPlayer) setPlayerOpen(true);
       setPlayQueue(queue);
       setPlaybackTime(0);
       setDuration(0);
@@ -371,6 +383,21 @@ export default function App() {
       notify('Tap play to start the audio.');
     });
   }, [audioUrl, playing]);
+
+  useEffect(() => {
+    const stopMainAudio = () => {
+      audioRef.current?.pause();
+      setPlaying(null);
+      setIsPlaying(false);
+      setPlayerOpen(false);
+      setAudioUrl('');
+      setPlayQueue([]);
+      setPlaybackTime(0);
+      setDuration(0);
+    };
+    window.addEventListener('junubify:profile-audio-start', stopMainAudio);
+    return () => window.removeEventListener('junubify:profile-audio-start', stopMainAudio);
+  }, []);
 
   useEffect(() => {
     if (audioRef.current) audioRef.current.volume = volume;
@@ -723,18 +750,22 @@ export default function App() {
             {loadingCatalog && <p className="muted catalog-status">Loading the published catalog…</p>}
             {catalogError && <div className="notice-box"><b>Catalog unavailable</b><p>{catalogError}</p><button className="button secondary" onClick={refreshCatalog}>Try again</button></div>}
             <section className="track-list">
-              {visibleTracks.map((track, index) => <article className="track-row" key={track.id}>
-                <span className="track-number">{String(index + 1).padStart(2, '0')}</span>
-                <button className="track-art" onClick={() => playTrack(track)} aria-label={`Play ${track.title}`}><img src={track.cover || fallbackCover} alt="" /></button>
-                <div className="track-meta"><strong>{track.title || 'Untitled track'}</strong><span>{track.artist || 'Junubify artist'} · {track.genre || 'Music'}</span>{track.requiresSubscription && <small className="track-access-note">PREVIEW · SUBSCRIPTION REQUIRED</small>}</div>
-                <div className="track-stats">
-                  <span><Heart size={14} /> {Number(track.plays || 0).toLocaleString()}</span>
-                  <button className="mini-play" onClick={() => playTrack(track)} aria-label={track.requiresSubscription ? `Play preview of ${track.title}` : `Play ${track.title}`}>{playing?.id === track.id && isPlaying ? <Pause size={15} /> : <Play size={15} />}</button>
-                  <button className={`track-action ${likedTracks[track.id] ? 'liked' : ''}`} onClick={() => toggleLike(track.id)} aria-label={likedTracks[track.id] ? 'Unlike track' : 'Like track'} aria-pressed={Boolean(likedTracks[track.id])}><Heart size={17} fill={likedTracks[track.id] ? 'currentColor' : 'none'} /></button>
-                  <button className="track-action" onClick={() => shareTrack(track)} aria-label="Share track"><Share2 size={16} /></button>
-                  <OfflineDownloadButton track={track} />
-                </div>
-              </article>)}
+              {visibleTracks.map((track, index) => {
+                const artistName = track.artist || 'Junubify artist';
+                const artistProfileId = sampleArtistProfileIds[artistName.trim().toLowerCase()];
+                return <article className="track-row" key={track.id}>
+                  <span className="track-number">{String(index + 1).padStart(2, '0')}</span>
+                  <button className="track-art" onClick={() => playTrack(track, [], true, true)} aria-label={`Play ${track.title}`}><img src={track.cover || fallbackCover} alt="" /></button>
+                  <div className="track-meta"><strong>{track.title || 'Untitled track'}</strong><span>{artistProfileId ? <button type="button" className="track-artist-link" onClick={() => window.dispatchEvent(new CustomEvent('junubify:open-artist-profile', { detail: artistProfileId }))}>{artistName}</button> : artistName} · {track.genre || 'Music'}</span>{track.requiresSubscription && <small className="track-access-note">PREVIEW · SUBSCRIPTION REQUIRED</small>}</div>
+                  <div className="track-stats">
+                    <span><Heart size={14} /> {Number(track.plays || 0).toLocaleString()}</span>
+                    <button className="mini-play" onClick={() => playTrack(track, [], true, true)} aria-label={track.requiresSubscription ? `Play preview of ${track.title}` : `Play ${track.title}`}>{playing?.id === track.id && isPlaying ? <Pause size={15} /> : <Play size={15} />}</button>
+                    <button className={`track-action ${likedTracks[track.id] ? 'liked' : ''}`} onClick={() => toggleLike(track.id)} aria-label={likedTracks[track.id] ? 'Unlike track' : 'Like track'} aria-pressed={Boolean(likedTracks[track.id])}><Heart size={17} fill={likedTracks[track.id] ? 'currentColor' : 'none'} /></button>
+                    <button className="track-action" onClick={() => shareTrack(track)} aria-label="Share track"><Share2 size={16} /></button>
+                    <OfflineDownloadButton track={track} />
+                  </div>
+                </article>;
+              })}
             </section>
             {!visibleTracks.length && <div className="empty-catalog"><Music2 size={26} /><b>No tracks match this filter.</b><span>Choose another genre or clear your search.</span></div>}
           </section>

@@ -39,6 +39,7 @@ function likedState() {
 
 function ProfilePlayer() {
   const [track, setTrack] = useState(null);
+  const [isOpen, setIsOpen] = useState(false);
   const [playing, setPlaying] = useState(false);
   const [time, setTime] = useState(0);
   const [duration, setDuration] = useState(0);
@@ -55,9 +56,11 @@ function ProfilePlayer() {
       const requested = typeof event.detail === 'string' ? songs.find((song) => song.id === event.detail) : event.detail;
       if (!requested) return;
       const match = songs.find((song) => song.id === requested.id) || requested;
+      window.dispatchEvent(new Event('junubify:profile-audio-start'));
       const artistId = match.artistId || Object.keys(profiles).find((key) => profiles[key].some((song) => song.id === match.id));
       setQueue((profiles[artistId] || []).map((song) => ({ ...song, cover, artistId })).filter((song) => song.id !== match.id));
       setTrack({ ...match, artistId, cover: match.cover || cover });
+      setIsOpen(true);
       setTime(0);
       setDuration(0);
       setLiked(Boolean(likedState()[match.id]));
@@ -69,12 +72,19 @@ function ProfilePlayer() {
       if (!artistSongs.length) return;
       const playlist = event.detail?.shuffle ? [...artistSongs].sort(() => Math.random() - 0.5) : artistSongs;
       const [first, ...rest] = playlist;
+      window.dispatchEvent(new Event('junubify:profile-audio-start'));
       setQueue(rest);
       setTrack(first);
+      setIsOpen(true);
       setTime(0);
       setDuration(0);
       setLiked(Boolean(likedState()[first.id]));
       setPlaying(true);
+    };
+    const stopForMainTrack = () => {
+      audioRef.current?.pause();
+      setPlaying(false);
+      setIsOpen(false);
     };
     const onProfileSongClick = (event) => {
       const target = event.target instanceof Element ? event.target : null;
@@ -86,10 +96,12 @@ function ProfilePlayer() {
     };
     window.addEventListener('junubify:play-track', openTrack);
     window.addEventListener('junubify:play-artist', openArtistPlaylist);
+    window.addEventListener('junubify:main-audio-start', stopForMainTrack);
     document.addEventListener('click', onProfileSongClick, true);
     return () => {
       window.removeEventListener('junubify:play-track', openTrack);
       window.removeEventListener('junubify:play-artist', openArtistPlaylist);
+      window.removeEventListener('junubify:main-audio-start', stopForMainTrack);
       document.removeEventListener('click', onProfileSongClick, true);
     };
   }, []);
@@ -102,15 +114,15 @@ function ProfilePlayer() {
   }, [visible, track, playing, volume]);
 
   useEffect(() => {
-    if (!visible) return undefined;
-    const onKey = (event) => { if (event.key === 'Escape') setTrack(null); };
+    if (!visible || !isOpen) return undefined;
+    const onKey = (event) => { if (event.key === 'Escape') setIsOpen(false); };
     document.addEventListener('keydown', onKey);
     document.body.classList.add('profile-player-open');
     return () => {
       document.removeEventListener('keydown', onKey);
       document.body.classList.remove('profile-player-open');
     };
-  }, [visible]);
+  }, [visible, isOpen]);
 
   if (!track) return null;
 
@@ -150,13 +162,14 @@ function ProfilePlayer() {
     } catch { /* Share sheet dismissed. */ }
   };
 
-  return <div className="profile-player-backdrop" role="presentation">
+  return <>
+    <audio ref={audioRef} src={track.audioUrl} preload="metadata" onLoadedMetadata={(event) => setDuration(event.currentTarget.duration || 0)} onTimeUpdate={(event) => setTime(event.currentTarget.currentTime)} onEnded={() => { if (queue.length) { const [next, ...rest] = queue; playAt(next, rest); } else { setPlaying(false); setTime(0); } }} />
+    {isOpen && <div className="profile-player-backdrop" role="presentation">
     <section className="profile-player-view" role="dialog" aria-modal="true" aria-label={`Now playing ${track.title}`}>
-      <header className="profile-player-header"><button type="button" onClick={() => setTrack(null)} aria-label="Back to artist profile"><ArrowLeft size={19}/><span>Back</span></button><span>PLAYING FROM JUNUBIFY<br/><b>NOW PLAYING</b></span><button type="button" onClick={share} aria-label="Share song"><Share2 size={19}/></button><button type="button" onClick={() => setTrack(null)} aria-label="Close player"><X size={19}/></button></header>
+      <header className="profile-player-header"><button type="button" onClick={() => setIsOpen(false)} aria-label="Back to artist profile"><ArrowLeft size={19}/><span>Back</span></button><span>PLAYING FROM JUNUBIFY<br/><b>NOW PLAYING</b></span><button type="button" onClick={share} aria-label="Share song"><Share2 size={19}/></button><button type="button" onClick={() => setIsOpen(false)} aria-label="Close player"><X size={19}/></button></header>
       <div className="profile-player-scroll">
         <img className="profile-player-art" src={track.cover || cover} alt={`Cover art for ${track.title}`} />
         <div className="profile-player-track-info"><div><span className="profile-player-eyebrow">{track.album || 'SINGLE'}</span><h1>{track.title}</h1><p>{track.artist}</p></div><button className={`profile-player-like ${liked ? 'liked' : ''}`} onClick={toggleLike} type="button" aria-label={liked ? 'Unlike song' : 'Like song'} aria-pressed={liked}><Heart size={22} fill={liked ? 'currentColor' : 'none'}/></button></div>
-        <audio ref={audioRef} src={track.audioUrl} preload="metadata" onLoadedMetadata={(event) => setDuration(event.currentTarget.duration || 0)} onTimeUpdate={(event) => setTime(event.currentTarget.currentTime)} onEnded={() => { if (queue.length) { const [next, ...rest] = queue; playAt(next, rest); } else { setPlaying(false); setTime(0); } }} />
         <div className="profile-player-timeline"><input type="range" min="0" max={duration || 1} step="0.1" value={Math.min(time, duration || 1)} onChange={(event) => { if (audioRef.current) audioRef.current.currentTime = Number(event.target.value); }} aria-label="Seek song"/><div><time>{durationLabel(time)}</time><time>{durationLabel(duration)}</time></div></div>
         <div className="profile-player-controls"><button type="button" className={shuffle ? 'selected' : ''} onClick={() => { setShuffle((current) => !current); if (!shuffle) setQueue((current) => [...current].sort(() => Math.random() - 0.5)); }} aria-label="Toggle shuffle"><Shuffle size={21}/></button><button type="button" onClick={() => advance(-1)} aria-label="Previous song"><ArrowLeft size={22}/></button><button className="profile-player-main-toggle" type="button" onClick={() => setPlaying((current) => !current)} aria-label={playing ? 'Pause' : 'Play'}>{playing ? <Pause size={27} fill="currentColor"/> : <Play size={27} fill="currentColor"/>}</button><button type="button" onClick={() => advance(1)} aria-label="Next song"><ArrowRight size={22}/></button><button type="button" onClick={() => setTime(0)} aria-label="Restart song"><ListMusic size={20}/></button></div>
         <div className="profile-player-volume"><Volume2 size={17}/><span>Volume</span><input type="range" min="0" max="1" step="0.01" value={volume} onChange={(event) => setVolume(Number(event.target.value))} aria-label="Volume"/><output>{Math.round(volume * 100)}%</output><OfflineDownloadButton track={{ ...track, requiresSubscription: false }}/></div>
@@ -164,7 +177,8 @@ function ProfilePlayer() {
         <section className="profile-player-info-card profile-player-credits"><div><span className="profile-player-eyebrow">TRACK DETAILS</span><h2>Credits</h2></div><div className="profile-player-credit"><span>{track.artist}</span><small>Main artist</small></div><div className="profile-player-credit"><span>{track.album || 'Single'}</span><small>Release</small></div>{(track.credits || []).map((credit, index) => <div className="profile-player-credit" key={`${credit.name}-${index}`}><span>{credit.name}</span><small>{credit.role}</small></div>)}</section>
       </div>
     </section>
-  </div>;
+    </div>}
+  </>;
 }
 
 const host = document.createElement('div');

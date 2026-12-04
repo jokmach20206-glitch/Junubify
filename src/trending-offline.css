@@ -63,6 +63,38 @@
   line-height: 1.4;
 }
 
+.trending-section .track-artist-link {
+  padding: 0;
+  border: 0;
+  color: inherit;
+  background: transparent;
+  font: inherit;
+  text-decoration: underline;
+  text-decoration-color: rgba(112,215,163,.45);
+  text-underline-offset: 3px;
+  cursor: pointer;
+}
+
+.trending-section .track-artist-link:hover,
+.trending-section .track-artist-link:focus-visible {
+  color: var(--green);
+  text-decoration-color: currentColor;
+}
+
+.trending-section .track-stats .mini-play {
+  border-color: transparent;
+  color: #062015;
+  background: linear-gradient(145deg,#a4f5c9,#55d99c);
+  box-shadow: 0 5px 16px rgba(72,218,153,.24);
+  transition: transform .18s ease, box-shadow .18s ease, filter .18s ease;
+}
+
+.trending-section .track-stats .mini-play:hover {
+  transform: scale(1.08);
+  filter: brightness(1.08);
+  box-shadow: 0 7px 22px rgba(72,218,153,.4);
+}
+
 /* Give the offline library a more polished, app-like listening surface. */
 .offline-library-launcher {
   border-color: rgba(112, 215, 163, .48);
