@@ -1,35 +1,38 @@
+import React, { useEffect, useRef, useState } from 'react';
 import { createRoot } from 'react-dom/client';
-import React from 'react';
 import ArtistCarousel from './ArtistCarousel.jsx';
+import artistCover from '../1794694060126.jpg';
 
 const artists = [
-  { id: 'chief-butee', name: 'Chief Butee', imageUrl: '../1794694060126.jpg', releases: 'O.G. · Confess' },
-  { id: 'yung-bwoy', name: 'Yung Bwoy', imageUrl: '../1794694060126.jpg', releases: 'They Don’t Want · feat. Dogg Hustle' },
-  { id: 'bbg', name: 'B.B.G', imageUrl: '../1794694060126.jpg', releases: 'Mac Hagar · Dark Mode' },
-  { id: 'dogg-hustle', name: 'Dogg Hustle', imageUrl: '../1794694060126.jpg', releases: 'Faded · featured on They Don’t Want' },
+  { id: 'chief-butee', name: 'Chief Butee', imageUrl: artistCover },
+  { id: 'yung-bwoy', name: 'Yung Bwoy', imageUrl: artistCover },
+  { id: 'bbg', name: 'B.B.G', imageUrl: artistCover },
+  { id: 'dogg-hustle', name: 'Dogg Hustle', imageUrl: artistCover },
 ];
-let profileRoot;
-let currentHost;
+
 function renderArtistProfiles() {
   const content = document.querySelector('main.content');
   const featuredReleases = content?.querySelector('.featured-playlists');
+  let host = document.getElementById('junubify-featured-artist-profiles');
   if (!featuredReleases) {
-    currentHost?.remove();
-    currentHost = null;
-    profileRoot?.unmount();
-    profileRoot = null;
+    if (host) {
+      host.__artistCarouselRoot?.unmount();
+      host.remove();
+    }
     return;
   }
-  if (!currentHost) {
-    currentHost = document.createElement('div');
-    currentHost.id = 'junubify-featured-artist-profiles';
-    currentHost.className = 'sample-featured-artists';
-    currentHost.setAttribute('aria-label', 'Featured artist profiles');
-    profileRoot = createRoot(currentHost);
-    profileRoot.render(<ArtistCarousel title="Featured artist profiles" items={artists}/>);
+  if (!host) {
+    host = document.createElement('div');
+    host.id = 'junubify-featured-artist-profiles';
+    host.className = 'sample-featured-artists';
+    host.setAttribute('aria-label', 'Featured artist profiles');
+    const root = createRoot(host);
+    host.__artistCarouselRoot = root;
+    root.render(<ArtistCarousel title="Featured artist profiles" items={artists} />);
   }
-  if (featuredReleases.nextElementSibling !== currentHost) featuredReleases.after(currentHost);
+  if (featuredReleases.nextElementSibling !== host) featuredReleases.after(host);
 }
+
 let scheduled = false;
 const observer = new MutationObserver(() => {
   if (scheduled) return;

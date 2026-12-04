@@ -1,0 +1,47 @@
+/* Compact, legible artist carousel and profile controls; repair default white inputs/buttons on phones. */
+.artist-carousel-controls button { width: 34px; height: 34px; min-height: 34px; padding: 0; }
+.artist-carousel-controls button svg { width: 17px; height: 17px; }
+.artist-carousel-heading h2 { font-size: clamp(19px,2vw,25px); }
+.artist-carousel-item { flex-basis: clamp(108px,14vw,150px); }
+.artist-carousel-avatar { max-width: 150px; }
+.artist-profile-redesign .sample-profile-topbar > div { min-width: 0; }
+.artist-profile-redesign .sample-profile-topbar strong { display: block; color: #eef6f2; font-size: 14px; }
+.artist-profile-redesign .sample-profile-topbar .sample-profile-label { font-size: 8px; }
+.artist-profile-redesign .artist-profile-sections a { color: #bac6be; text-decoration: none; }
+.artist-profile-redesign .artist-profile-sections a:first-child { color: #84e2b4; }
+.artist-profile-redesign .artist-profile-actions-bar button { appearance: none; -webkit-appearance: none; }
+.artist-profile-redesign .artist-follow-button,.artist-profile-redesign .artist-share-button { color: #e9f1eb; background: #171e19; }
+.artist-profile-redesign .artist-shuffle-button { color: #07150e; background: #7be2b1; }
+.artist-profile-redesign .artist-profile-actions-bar button svg,
+.artist-profile-redesign .sample-section-heading svg,
+.artist-profile-redesign .artist-profile-banner-copy svg { width: 16px; height: 16px; max-width: 16px; max-height: 16px; }
+.artist-profile-redesign .artist-ranked-song { width: 100%; }
+.artist-profile-redesign .profile-track-row { display: block; width: 100%; }
+.artist-profile-redesign .profile-track-row > img,
+.artist-profile-redesign .profile-track-row > .sample-song-meta,
+.artist-profile-redesign .profile-track-row > audio { display: none !important; }
+.artist-profile-redesign .artist-song-art { display: block; width: 48px; height: 48px; object-fit: cover; }
+.artist-profile-redesign .profile-track-controls { width: 100%; min-width: 0; }
+.artist-profile-redesign .profile-play-button { width: 36px; height: 36px; min-height: 36px; }
+.artist-profile-redesign .profile-play-button svg { width: 16px; height: 16px; }
+.artist-profile-redesign .profile-icon-action { width: 32px; height: 32px; min-height: 32px; }
+.artist-profile-redesign .profile-icon-action svg { width: 16px; height: 16px; }
+.artist-profile-redesign .offline-download-button { min-height: 30px; font-size: 10px; }
+.artist-profile-redesign .offline-download-button svg { width: 13px; height: 13px; }
+.artist-profile-redesign .artist-catalog-search { min-height: 42px; border-radius: 999px; background: #171d19; }
+.artist-profile-redesign .artist-catalog-search input { appearance: none; -webkit-appearance: none; color: #eef6f2; background: transparent; box-shadow: none; }
+.artist-profile-redesign input[type="search"]::-webkit-search-cancel-button { filter: invert(1); }
+.artist-profile-redesign .artist-profile-banner { background-color: #111a15; }
+@media (min-width: 701px) {
+  .artist-profile-redesign .artist-ranked-song { grid-template-columns: 22px 48px minmax(0,1fr); gap: 10px; }
+  .artist-profile-redesign .artist-profile-actions-bar { gap: 8px; }
+}
+@media (max-width: 700px) {
+  .artist-profile-redesign .sample-profile-scroll { width: 100%; padding-inline: 14px; }
+  .artist-profile-redesign .artist-ranked-song { grid-template-columns: 18px 42px minmax(0,1fr); gap: 6px; }
+  .artist-profile-redesign .artist-song-art { width: 42px; height: 42px; }
+  .artist-profile-redesign .artist-profile-actions-bar { align-items: center; }
+  .artist-profile-redesign .artist-profile-track-count { font-size: 11px; }
+  .artist-profile-redesign .artist-catalog-search input { min-height: 38px; font-size: 13px; }
+  .sample-profile-dialog .sample-profile-icon-button { width: 36px; height: 36px; min-height: 36px; }
+}

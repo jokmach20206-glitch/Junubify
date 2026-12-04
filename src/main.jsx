@@ -18,6 +18,7 @@ import './local-music.css';
 import './trending-offline.css';
 import './mobile-compat.css';
 import './profile-seekbar-restore.css';
+import './artist-profile-polish.css';
 
 class AppErrorBoundary extends React.Component {
   constructor(props) { super(props); this.state = { failed: false }; }
